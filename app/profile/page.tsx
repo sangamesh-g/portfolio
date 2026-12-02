@@ -1,7 +1,7 @@
 import ContactBlock from "../../components/ContactBlock";
 import WorkExperience from "../../components/WorkExperience";
 import { document, profiles } from "../../lib/content";
-import credentials from "../../content/credentials.json";
+import Certificates from "../../components/Certificates";
 import ProfileFeed from "../../components/ProfileFeed";
 export const metadata = {
   title: "Profile and credentials",
@@ -39,34 +39,7 @@ export default function Profile() {
         </div>
       </div>
       <WorkExperience />
-      <section className="section">
-        <p className="eyebrow">Selected evidence</p>
-        <h2 className="display">
-          Recognition & learning<span>.</span>
-        </h2>
-        <div className="credentials">
-          {credentials.map(([title, issuer, body, image]) => (
-            <details key={title}>
-              <summary>
-                <span>{title}</span>
-                <small>{issuer}</small>
-              </summary>
-              <div>
-                <p>{body}</p>
-                <a href={"/media/" + image + ".jpg"}>
-                  <img
-                    loading="lazy"
-                    width="460"
-                    height="310"
-                    src={"/media/" + image + ".jpg"}
-                    alt={title + " — " + issuer}
-                  />
-                </a>
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Certificates />
       <section className="section split">
         <div>
           <h2>Code in public</h2>

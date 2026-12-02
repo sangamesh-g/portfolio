@@ -1,6 +1,7 @@
 import { projects, profiles } from "../lib/content";
 import { Stack, skillGroups } from "../components/Stack";
 import ContactBlock from "../components/ContactBlock";
+import Certificates from "../components/Certificates";
 import WorkExperience from "../components/WorkExperience";
 import { ProjectEntry } from "../components/ProjectEntry";
 
@@ -50,6 +51,7 @@ export default function Home() {
           {projects.map((project) => <ProjectEntry key={project.slug} project={project} />)}
         </div>
       </section>
+      <Certificates />
       <ContactBlock />
     </>
   );
