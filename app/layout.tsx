@@ -4,6 +4,7 @@ import SiteMenu from "../components/SiteMenu";
 import "./style.css";
 import "./showcase.css";
 import "./studio.css";
+import "./atelier.css";
 export const metadata: Metadata = {
   metadataBase: domain ? new URL(domain) : undefined,
   title: {
@@ -28,9 +29,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header>
           <div className="wrap nav">
             <a href="/" className="brand">
-              <span className="brand-dot" aria-hidden="true" />Sangamesh Gulle
+              <span className="identity" aria-hidden="true">sg</span>Sangamesh Gulle
             </a>
-            <SiteMenu />
+            <div className="nav-end"><nav className="quick-nav" aria-label="Portfolio"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#contact">Contact ↗</a></nav><SiteMenu /></div>
           </div>
         </header>
         <main id="main" className="wrap">
@@ -47,3 +48,4 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
+

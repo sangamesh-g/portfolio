@@ -5,29 +5,25 @@ import WorkExperience from "../components/WorkExperience";
 import SkillsShowcase from "../components/SkillsShowcase";
 import WorkShowcase from "../components/WorkShowcase";
 
+import Knot from "../components/Knot";
 export default function Home() {
   return (
     <>
-      <section className="hero quick-hero" aria-labelledby="hero-title">
-        <div className="hero-content">
-          <div className="hero-id">
-            <img className="quick-portrait" src="/media/portrait.jpg" width="400" height="530" alt="Portrait of Sangamesh Gulle" fetchPriority="high" />
-            <h1 id="hero-title">Sangamesh Gulle</h1>
-          </div>
-          <p className="eyebrow hero-location">Final-year CSE (Data Science) · Hyderabad</p>
-          <h2 className="hero-role"><span>Python</span><span>Backend</span><span><b>&amp;</b> AI Engineer</span></h2>
-          <p className="intro">I build <strong>Python APIs</strong>, <strong>code search tools</strong>, and backend systems for workflows like <strong>appointment booking</strong>.</p>
-          <div className="actions hero-actions">
-            <a className="primary" href="#about">Get to know me <span aria-hidden="true">↘</span></a>
-            <a className="secondary" href={profiles.resume}>View résumé <span aria-hidden="true">↗</span></a>
-            <a className="hero-social" href={profiles.github}>GitHub</a>
-            <a className="hero-social" href={profiles.linkedin}>LinkedIn</a>
-          </div>
+      <section className="cover" aria-labelledby="hero-title">
+        <div className="cover-copy">
+          <p className="availability"><i/> Open to opportunities</p>
+          <h1 id="hero-title">Sangamesh<br/><em>Gulle<span>.</span></em></h1>
+          <p className="cover-role">Python Backend &amp; AI Engineer</p>
+          <p className="cover-summary">I build Python APIs, code search tools, and the systems behind appointment booking.</p>
+          <div className="cover-actions"><a href="#work">Explore projects <span>↓</span></a><a href={profiles.resume}>Résumé ↗</a></div>
         </div>
+        <Knot/>
       </section>
+      <div className="cover-strip"><span><i/> Hyderabad, India</span><div><a href={profiles.github}>GitHub ↗</a><a href={profiles.linkedin}>LinkedIn ↗</a></div></div>
+      <WorkShowcase />
       <section className="section" id="about" aria-labelledby="about-title">
         <h2 id="about-title" className="display">About me<span>.</span></h2>
-        <div className="split">
+        <div className="split"><img className="about-portrait" src="/media/portrait.jpg" width="400" height="530" loading="lazy" alt="Sangamesh Gulle"/>
           <div>
             <h3>Background</h3>
             <p className="intro">I’m a final-year student in Hyderabad. I started with Django and moved into Python API development, background jobs, and AI tools that can search and explain code. I’m looking for entry-level backend and AI engineering roles.</p>
@@ -40,10 +36,12 @@ export default function Home() {
         </div>
       </section>
       <WorkExperience />
-      <WorkShowcase />
+
       <SkillsShowcase />
       <Certificates />
       <ContactBlock />
     </>
   );
 }
+
+
