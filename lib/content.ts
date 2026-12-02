@@ -18,29 +18,114 @@ export function document(slug: string) {
 }
 export const projects = [
   {
-    slug: "agentic-ai-lab",
-    area: "Developer tooling",
-    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "Qdrant", "Redis", "SQLAlchemy"],
-    contributions: [
-      "Built the API that indexes Git repositories and updates the index when code changes.",
-      "Combined keyword, semantic and symbol search to surface relevant code.",
-      "Added a human approval step before the workflow moves forward with proposed edits.",
+    "slug": "agentic-ai-lab",
+    "title": "GitHub AI Coding Agent",
+    "area": "AI engineering · Developer tools",
+    "summary": "I built a backend that turns a Git repository into searchable context for an AI assistant. A developer can ask where something is implemented, get relevant source snippets, and review the changes the assistant proposes.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL",
+      "Qdrant",
+      "Redis",
+      "SQLAlchemy",
+      "Docker"
     ],
-    status: "Developer tooling prototype",
-    repo: "https://github.com/sangamesh-g/agentic-ai-lab",
+    "flow": [
+      "Index repository",
+      "Retrieve relevant code",
+      "Propose changes",
+      "Human review"
+    ],
+    "implementation": [
+      [
+        "Repository indexing",
+        "Built FastAPI endpoints for adding and syncing repositories. Used Tree-sitter to extract functions and symbols, and used Git changes to update affected parts of the index."
+      ],
+      [
+        "Code search",
+        "Combined exact matches from PostgreSQL with meaning-based matches from Qdrant and symbol lookup. Fused the ranked lists and reranked the results before sending them to the model."
+      ],
+      [
+        "Reviewable edits",
+        "Built a LangGraph workflow that passes state through search, planning, and edit proposal steps. Added a human approval checkpoint before the workflow proceeds to execution."
+      ]
+    ],
+    "decision": "I combined keyword and semantic search because developers sometimes remember the exact function name and sometimes only remember what it does. The approval step lets a developer review proposed edits before the workflow can apply them."
   },
   {
-    slug: "mediqwik",
-    area: "Healthcare workflows",
-    stack: ["Python", "Django", "SQLite", "Django Channels", "JavaScript", "scikit-learn"],
-    contributions: [
-      "Built separate views for patients, doctors and hospitals.",
-      "Implemented appointment booking that validates the slot and saves both changes together.",
-      "Added record PDFs and logged who accessed records during emergencies.",
+    "slug": "mediqwik",
+    "title": "MediQwik 2.0",
+    "area": "Backend engineering · Healthcare workflow",
+    "summary": "I built a Django prototype that connects patients, doctors, and hospitals. Patients can look up hospitals and book appointments, while doctors and hospital staff can manage those bookings from their own views.",
+    "stack": [
+      "Python",
+      "Django",
+      "SQLite",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Django Channels",
+      "GitHub Actions"
     ],
-    status: "Healthcare workflow prototype",
-    repo: "https://github.com/sangamesh-g/mediqwik-ml-backend",
+    "flow": [
+      "Find a hospital",
+      "Choose a slot",
+      "Save the appointment",
+      "Update the schedule"
+    ],
+    "implementation": [
+      [
+        "Booking and access",
+        "Built role-specific views, sign-in, hospital search, and appointment scheduling. Added slot validation and saved the appointment and availability update in the same database transaction."
+      ],
+      [
+        "Live updates and records",
+        "Used Django Channels and WebSockets to deliver live hospital updates. Added patient record workflows, PDF generation, and an audit trail for emergency access."
+      ],
+      [
+        "ML integration and CI",
+        "Connected a symptom-checker demo to the web app and configured GitHub Actions to run Ruff checks. The symptom checker is a prototype, not a clinical tool."
+      ]
+    ],
+    "decision": "I kept appointments, availability, and records in separate app modules on a shared Django backend. Saving the appointment and availability together avoids committing just one of those changes when a booking fails."
   },
+  {
+    "slug": "mws",
+    "title": "Micro Webservice system (MWS)",
+    "area": "System design · Service boundaries",
+    "summary": "I built three Python services to explore how sign-in and access control work when an application is split across services. A Django service issues tokens, while separate Django REST Framework and FastAPI apps verify them before handling protected requests.",
+    "stack": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "FastAPI",
+      "SQLite",
+      "JWT"
+    ],
+    "flow": [
+      "Sign in to auth service",
+      "Receive a signed token",
+      "Verify it in the receiving service",
+      "Handle or forward the request"
+    ],
+    "implementation": [
+      [
+        "Central identity service",
+        "Built sign-in, refresh, and logout flows. Modeled users, roles, permissions, sessions, and token records using Django models."
+      ],
+      [
+        "Verification in two frameworks",
+        "Implemented reusable token verification in Django REST Framework and FastAPI. The auth service signs the tokens; each receiving service verifies them with a public key without sending every request back to the issuer."
+      ],
+      [
+        "Service-to-service requests",
+        "Built Django proxy endpoints and an HTTP client for calls to the auth service, with request timeouts and consistent error handling."
+      ]
+    ],
+    "decision": "Verifying tokens in the receiving service removes an auth-service call from ordinary protected requests. The trade-off is that verification alone does not tell a service whether a session was just revoked."
+  }
 ];
 export const profiles = {
   github: "https://github.com/sangamesh-g",

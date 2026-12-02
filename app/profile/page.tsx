@@ -1,4 +1,5 @@
-import ContactDraft from "../../components/ContactDraft";
+import ContactBlock from "../../components/ContactBlock";
+import WorkExperience from "../../components/WorkExperience";
 import { document, profiles } from "../../lib/content";
 import credentials from "../../content/credentials.json";
 import ProfileFeed from "../../components/ProfileFeed";
@@ -28,19 +29,16 @@ export default function Profile() {
           </a>
         </aside>
         <div className="prose">
-          {d.sections.map((s) => (
+          {d.sections.filter((s) => !s.heading.startsWith("Student Tribe") && !s.heading.startsWith("Summer")).map((s) => (
             <section key={s.heading}>
               <h2>{s.heading}</h2>
               <p>{s.body}</p>
-              {s.heading.startsWith("Summer") && (
-                <a href="/media/summer-of-ai.jpg">
-                  View completion certificate ↗
-                </a>
-              )}
+
             </section>
           ))}
         </div>
       </div>
+      <WorkExperience />
       <section className="section">
         <p className="eyebrow">Selected evidence</p>
         <h2 className="display">
@@ -91,15 +89,7 @@ export default function Profile() {
           </figcaption>
         </figure>
       </section>
-      <section className="section">
-        <h2 className="display">
-          Get in touch<span>.</span>
-        </h2>
-        <p>
-          <a href={"mailto:" + profiles.email}>{profiles.email}</a>
-        </p>
-        <ContactDraft email={profiles.email} />
-      </section>
+      <ContactBlock />
     </article>
   );
 }

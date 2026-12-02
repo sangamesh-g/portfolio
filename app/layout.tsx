@@ -27,9 +27,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <span className="monogram">sg</span>Sangamesh Gulle
             </a>
             <nav aria-label="Main navigation">
-              <a href="/#work">Work</a>
+              <a href="/#about">About</a>
+              <a href="/#stack">Skills</a>
               <a href="/#experience">Experience</a>
-              <a href="/#stack">Tech stack</a>
+              <a href="/#work">Projects</a>
               <a className="contact" href="/#contact">
                 Contact ↗
               </a>
