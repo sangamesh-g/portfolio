@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { domain, profiles } from "../lib/content";
+import SiteMenu from "../components/SiteMenu";
 import "./style.css";
+import "./showcase.css";
+import "./studio.css";
 export const metadata: Metadata = {
   metadataBase: domain ? new URL(domain) : undefined,
   title: {
@@ -25,17 +28,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header>
           <div className="wrap nav">
             <a href="/" className="brand">
-              <span className="monogram">sg</span>Sangamesh Gulle
+              <span className="brand-dot" aria-hidden="true" />Sangamesh Gulle
             </a>
-            <nav aria-label="Main navigation">
-              <a href="/#about">About</a>
-              <a href="/#stack">Skills</a>
-              <a href="/#experience">Experience</a>
-              <a href="/#work">Projects</a>
-              <a className="contact" href="/#contact">
-                Contact ↗
-              </a>
-            </nav>
+            <SiteMenu />
           </div>
         </header>
         <main id="main" className="wrap">

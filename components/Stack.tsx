@@ -2,7 +2,7 @@ const iconNames: Record<string, string> = {
   Python: "python", Java: "java", C: "c", HTML: "html5", CSS: "css3",
   JavaScript: "javascript", Django: "django", FastAPI: "fastapi",
   "Django REST Framework": "django", SQLAlchemy: "sqlalchemy",
-  PostgreSQL: "postgresql", SQLite: "sqlite", MySQL: "mysql", MongoDB: "mongodb",
+  PostgreSQL: "postgresql", SQLite: "sqlite", "SQLite (local)": "sqlite", MySQL: "mysql", MongoDB: "mongodb",
   Redis: "redis", LangGraph: "langgraph", LangChain: "langchain", Qdrant: "qdrant",
   "Hugging Face Transformers": "huggingface", "scikit-learn": "scikitlearn",
   Docker: "docker", Git: "git", GitHub: "github", "GitHub Actions": "githubactions",
@@ -11,7 +11,7 @@ const iconNames: Record<string, string> = {
 };
 
 const symbols: Record<string, string> = {
-  SQL: "DB", "REST APIs": "API", Celery: "Q", AsyncIO: "↻", "Django Channels": "WS", JWT: "ID",
+  SQL: "DB", "REST APIs": "API", Celery: "Q", AsyncIO: "↻", "Django Channels": "WS", "Django Channels / WebSockets": "WS", JWT: "ID", "JWT (RS256)": "ID",
   "OpenAI API": "AI", "Hybrid RAG": "RAG", MCP: "MCP", ChromaDB: "DB",
 };
 
