@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Sangamesh Gulle",
   },
   description:
-    "Python backend and AI engineering portfolio of Sangamesh Gulle. Explore repository retrieval, Django healthcare workflows and interactive system design notes.",
+    "Python backend and AI engineering portfolio of Sangamesh Gulle. See the Python APIs, repository search, and appointment booking workflows he built.",
   openGraph: {
     type: "website",
     siteName: "Sangamesh Gulle · Engineering portfolio",
@@ -28,9 +28,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
             <nav aria-label="Main navigation">
               <a href="/#work">Work</a>
-              <a href="/notebook/">Notebook</a>
-              <a href="/profile/">Profile</a>
-              <a className="contact" href={"mailto:" + profiles.email}>
+              <a href="/#experience">Experience</a>
+              <a href="/#stack">Tech stack</a>
+              <a className="contact" href="/#contact">
                 Contact ↗
               </a>
             </nav>

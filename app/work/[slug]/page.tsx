@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { projects, document } from "../../../lib/content";
 import { Diagram } from "../../../components/Diagram";
+import { Stack } from "../../../components/Stack";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -26,8 +27,12 @@ export default async function Study({ params }: Props) {
       </p>
       <h1 className="title">{d.title}</h1>
       <p className="lede">{d.description}</p>
+      <section className="ownership-feature" aria-labelledby="built-title">
+        <h2 id="built-title">What I built</h2>
+        <ul className="ownership">{p.contributions.map((item) => <li key={item}>{item}</li>)}</ul>
+      </section>
       <div className="meta">
-        <span>{p.stack}</span>
+        <Stack tools={p.stack} />
         <a href={p.repo}>Source repository ↗</a>
       </div>
       <div className="study">
@@ -49,9 +54,6 @@ export default async function Study({ params }: Props) {
               <p>{s.body}</p>
             </section>
           ))}
-          <a className="textlink" href="/notebook/">
-            Open engineering notebook →
-          </a>
         </div>
       </div>
     </article>

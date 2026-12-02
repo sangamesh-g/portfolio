@@ -20,15 +20,25 @@ export const projects = [
   {
     slug: "agentic-ai-lab",
     area: "Developer tooling",
-    stack: "FastAPI / PostgreSQL / LangGraph",
-    status: "Source-audited prototype",
+    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "Qdrant", "Redis", "SQLAlchemy"],
+    contributions: [
+      "Built the API that indexes Git repositories and updates the index when code changes.",
+      "Combined keyword, semantic and symbol search to surface relevant code.",
+      "Added a human approval step before the workflow moves forward with proposed edits.",
+    ],
+    status: "Developer tooling prototype",
     repo: "https://github.com/sangamesh-g/agentic-ai-lab",
   },
   {
     slug: "mediqwik",
     area: "Healthcare workflows",
-    stack: "Django / SQLite / Python ML",
-    status: "Workflow prototype",
+    stack: ["Python", "Django", "SQLite", "Django Channels", "JavaScript", "scikit-learn"],
+    contributions: [
+      "Built separate views for patients, doctors and hospitals.",
+      "Implemented appointment booking that validates the slot and saves both changes together.",
+      "Added record PDFs and logged who accessed records during emergencies.",
+    ],
+    status: "Healthcare workflow prototype",
     repo: "https://github.com/sangamesh-g/mediqwik-ml-backend",
   },
 ];
