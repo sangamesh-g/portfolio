@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // Dark Reader may add attributes to the root before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <body>
         <a href="#main" className="skip">
           Skip to content
