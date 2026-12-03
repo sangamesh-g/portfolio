@@ -58,7 +58,7 @@ export const projects = [
     "slug": "mediqwik",
     "title": "MediQwik 2.0",
     "area": "Backend engineering · Healthcare workflow",
-    "summary": "I built a Django prototype that connects patients, doctors, and hospitals. Patients can look up hospitals and book appointments, while doctors and hospital staff can manage those bookings from their own views.",
+    "summary": "MediQwik 2.0 is a unified healthcare platform prototype built with Django. It connects patients, doctors, and hospitals through hospital discovery, scheduling, patient records, and live hospital updates.",
     "stack": [
       "Python",
       "Django",
@@ -140,3 +140,4 @@ export const domain =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
     : undefined);
+

@@ -1,10 +1,11 @@
+import "./portfolio.css";
 import type { Metadata } from "next";
 import { domain, profiles } from "../lib/content";
-import SiteMenu from "../components/SiteMenu";
-import "./style.css";
-import "./showcase.css";
-import "./studio.css";
-import "./atelier.css";
+
+
+
+
+
 export const metadata: Metadata = {
   metadataBase: domain ? new URL(domain) : undefined,
   title: {
@@ -22,22 +23,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     // Dark Reader may add attributes to the root before React hydrates.
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&amp;display=swap"/></head><body>
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <header>
-          <div className="wrap nav">
-            <a href="/" className="brand">
-              <span className="identity" aria-hidden="true">sg</span>Sangamesh Gulle
-            </a>
-            <div className="nav-end"><nav className="quick-nav" aria-label="Portfolio"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#contact">Contact ↗</a></nav><SiteMenu /></div>
-          </div>
-        </header>
+        <header><nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#expertise">Expertise</a><a href="/#work">Projects</a><a href="/#contact">Contact</a></nav></header>
         <main id="main" className="wrap">
           {children}
         </main>
-        <footer className="wrap">
+        <footer className="wrap"><a href={profiles.resume}>Résumé ↗</a><a href={profiles.github}>GitHub ↗</a><a href={profiles.linkedin}>LinkedIn ↗</a><a href="/#leetcode">LeetCode</a><a href="/notebook/">Notebook</a>
           <div>
             <strong>Sangamesh Gulle</strong>
             <p>Backend & AI engineering · Hyderabad, India</p>
@@ -48,4 +42,5 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
+
 
