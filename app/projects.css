@@ -1,0 +1,70 @@
+.project-showcase { padding-inline: var(--pad); }
+.project-showcase-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; max-width: 1320px; margin-inline: auto; }
+.project-showcase-card {
+  --accent: #bec4ff;
+  --surface: #171723;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  gap: clamp(18px,3vw,36px);
+  padding: clamp(16px,2.5vw,34px);
+  border: 1px solid color-mix(in srgb,var(--accent) 32%,var(--surface));
+  border-radius: 26px;
+  background: var(--surface);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.project-showcase-card.theme-mediqwik { --accent:#a6d7c6; --surface:#14221f; }
+.project-showcase-card.theme-mws { --accent:#f1c5a9; --surface:#221b1a; }
+.project-featured { grid-column: 1/-1; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+.project-showcase-card::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  border-radius:inherit;
+  opacity:0;
+  background:radial-gradient(circle 155px at var(--pointer-x) var(--pointer-y),color-mix(in srgb,var(--accent) 15%,transparent),transparent);
+  transition:opacity .24s ease;
+}
+.showcase-media,.showcase-copy { min-width: 0; }
+.showcase-media { display: grid; gap: 12px; align-content:start; }
+.showcase-capture,.showcase-workflow { border:1px solid color-mix(in srgb,var(--accent) 21%,var(--surface)); border-radius:15px; overflow:hidden; background:#101015; }
+.showcase-capture>div { overflow:hidden; }
+.showcase-capture img { display:block; width:100%; height:auto; aspect-ratio: 14/9; object-fit:cover; transition:transform .32s ease; }
+.showcase-capture figcaption,.showcase-workflow figcaption { color:var(--accent); padding:10px 14px; font-size:.82rem; }
+.showcase-workflow { padding-bottom:12px; }
+.showcase-workflow svg { display:block; width:100%; height:auto; max-height:275px; color:var(--accent); }
+.showcase-workflow ol { display:grid; gap:8px; margin:5px 14px; }
+.showcase-workflow li { background:var(--surface); border-left:2px solid var(--accent); padding:7px 12px; }
+.showcase-copy h3 { font-size: clamp(1.65rem,3vw,3rem); line-height:1.05; margin: 7px 0 12px; }
+.showcase-copy h4 { margin-top:18px; font-weight:650; }
+.showcase-copy p,.showcase-contributions { color:#d5d6df; }
+.showcase-copy .showcase-problem { color:var(--accent); font-weight:550; }
+.showcase-contributions { display:grid; gap:6px; margin-top:7px; padding-left:1.2em; list-style:disc; font-size:.91rem; }
+.showcase-stack,.showcase-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:16px; }
+.showcase-stack li { border:1px solid color-mix(in srgb,var(--accent) 32%,var(--surface)); font-size:.77rem; border-radius:50px; padding:3px 10px; }
+.showcase-copy .showcase-status { border-left:2px solid var(--accent); padding-left:10px; font-size:.83rem; margin-top:16px; }
+.showcase-actions a { transition: background-color .18s ease, transform .18s ease; }
+.showcase-actions a:active { transform:scale(.97); }
+@media(hover:hover) and (pointer:fine) {
+  .project-showcase-card:hover { transform:translateY(-3px); box-shadow:0 20px 46px #0005; border-color:color-mix(in srgb,var(--accent) 65%,var(--surface)); }
+  .project-showcase-card:hover::after { opacity:1; }
+  .showcase-capture:hover img { transform:scale(1.035); }
+}
+.project-showcase-card[data-pressed=true] { transform:translateY(1px) scale(.996); border-color:var(--accent); }
+.project-showcase-card[data-pressed=true]::after { opacity:1; }
+@media(max-width:900px) {
+  .project-showcase-grid,.project-featured { grid-template-columns:minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .project-showcase-card,.project-showcase-card:hover,.project-showcase-card[data-pressed=true],.showcase-capture:hover img,.showcase-actions a:active { transform:none; transition:none; }
+  .project-showcase-card::after { display:none; }
+}
+
+@media(min-width:500px) {
+  .theme-mediqwik .showcase-media { grid-template-columns: minmax(0,2fr) minmax(0,1fr); align-items:start; }
+  .theme-mediqwik .showcase-workflow { grid-column: 1/-1; }
+}

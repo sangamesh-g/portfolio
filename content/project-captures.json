@@ -1,0 +1,24 @@
+{
+  "agentic-ai-lab": [
+    {
+      "src": "/media/project-agent-openapi.webp",
+      "label": "GitHub RAG service · Generated OpenAPI schema"
+    }
+  ],
+  "mediqwik": [
+    {
+      "src": "/media/project-mediqwik-registration.webp",
+      "label": "MediQwik · Role selection at registration"
+    },
+    {
+      "src": "/media/project-mediqwik-login.webp",
+      "label": "MediQwik · Sign-in screen"
+    }
+  ],
+  "mws": [
+    {
+      "src": "/media/project-mws-openapi.webp",
+      "label": "FastAPI service · Generated OpenAPI schema"
+    }
+  ]
+}
