@@ -15,7 +15,7 @@ export function ProjectEntry({ project, heading: Heading = "h3" }: {
     <article aria-labelledby={project.slug + "-title"} className="project-entry">
       <div className="project-overview">
         <figure className={"project-cover project-cover--" + project.slug}>
-          <figcaption>How it works</figcaption>
+          <figcaption>{project.slug === "mediqwik" ? "Platform features" : "How it works"}</figcaption>
           <ol className="project-flow">
             {project.flow.map((step, index) => <li key={step}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{step}</li>)}
           </ol>
@@ -39,3 +39,4 @@ export function ProjectEntry({ project, heading: Heading = "h3" }: {
     </article>
   );
 }
+

@@ -1,5 +1,5 @@
 import "./portfolio.css";
-import "./projects.css";
+
 import type { Metadata } from "next";
 import { domain, profiles } from "../lib/content";
 
@@ -43,6 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
+
 
 
 

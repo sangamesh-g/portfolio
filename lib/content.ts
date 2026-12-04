@@ -19,9 +19,9 @@ export function document(slug: string) {
 export const projects = [
   {
     "slug": "agentic-ai-lab",
-    "title": "GitHub AI Coding Agent",
+    "title": "GitHub AI Coding Agent | Multi-Agent RAG Platform",
     "area": "AI engineering · Developer tools",
-    "summary": "I built a backend that turns a Git repository into searchable context for an AI assistant. A developer can ask where something is implemented, get relevant source snippets, and review the changes the assistant proposes.",
+    "summary": "A backend platform for asking questions about GitHub repositories, finding relevant code, and proposing changes through a reviewable workflow. Built with FastAPI, LangGraph, PostgreSQL, Qdrant, Redis, and SQLAlchemy.",
     "stack": [
       "Python",
       "FastAPI",
@@ -40,25 +40,29 @@ export const projects = [
     ],
     "implementation": [
       [
-        "Repository indexing",
-        "Built FastAPI endpoints for adding and syncing repositories. Used Tree-sitter to extract functions and symbols, and used Git changes to update affected parts of the index."
+        "Repository ingestion and APIs",
+        "Built REST APIs for repository indexing, synchronization, search, and symbol lookup. Used Tree-sitter to parse code, extract symbols and dependencies, and create searchable chunks. Added incremental updates and a Celery worker for background ingestion."
       ],
       [
-        "Code search",
-        "Combined exact matches from PostgreSQL with meaning-based matches from Qdrant and symbol lookup. Fused the ranked lists and reranked the results before sending them to the model."
+        "Hybrid retrieval and LLM context",
+        "Combined Qdrant vector search, GIN-indexed PostgreSQL full-text search, and symbol lookup. Used Reciprocal Rank Fusion and a cross-encoder to improve ranking, expanded relevant code context, and cached retrieval results in Redis."
       ],
       [
-        "Reviewable edits",
-        "Built a LangGraph workflow that passes state through search, planning, and edit proposal steps. Added a human approval checkpoint before the workflow proceeds to execution."
+        "Multi-agent coding workflow",
+        "Orchestrated planning, retrieval, and code editing in LangGraph, with tools for Git, file operations, and command execution. Added a human approval checkpoint before proposed changes proceed."
+      ],
+      [
+        "Authentication, persistence, and operations",
+        "Added JWT authentication, persisted workflow state, and integrated PostgreSQL checkpointing where configured. Used structured logs and Docker Compose to support local development. Background ingestion and approval-to-execution still need end-to-end verification."
       ]
     ],
     "decision": "I combined keyword and semantic search because developers sometimes remember the exact function name and sometimes only remember what it does. The approval step lets a developer review proposed edits before the workflow can apply them."
   },
   {
     "slug": "mediqwik",
-    "title": "MediQwik 2.0",
+    "title": "MediQwik 2.0 | Healthcare Management & Medicine Prediction",
     "area": "Backend engineering · Healthcare workflow",
-    "summary": "MediQwik 2.0 is a unified healthcare platform prototype built with Django. It connects patients, doctors, and hospitals through hospital discovery, scheduling, patient records, and live hospital updates.",
+    "summary": "A full-stack Django healthcare prototype connecting patients, doctors, and hospital teams. It brings together nearby hospital search, appointment scheduling, medical history and records, emergency and ambulance requests, real-time hospital data, and an experimental symptom prediction module.",
     "stack": [
       "Python",
       "Django",
@@ -70,23 +74,31 @@ export const projects = [
       "GitHub Actions"
     ],
     "flow": [
-      "Find a hospital",
-      "Choose a slot",
-      "Save the appointment",
-      "Update the schedule"
+      "Find nearby hospitals and check departments and beds",
+      "Book appointments and manage medical records and history",
+      "Request emergency help and track ambulance status",
+      "Receive hospital data updates through WebSockets"
     ],
     "implementation": [
       [
-        "Booking and access",
-        "Built role-specific views, sign-in, hospital search, and appointment scheduling. Added slot validation and saved the appointment and availability update in the same database transaction."
+        "Patient and hospital workflows",
+        "Built responsive dashboards and Django ORM services for authentication, appointment scheduling, nearby hospital search, medical records, and medical history. Hospital teams can manage departments and bed availability."
       ],
       [
-        "Live updates and records",
-        "Used Django Channels and WebSockets to deliver live hospital updates. Added patient record workflows, PDF generation, and an audit trail for emergency access."
+        "Real-time hospital data",
+        "Used Django Channels and WebSockets to share hospital information with connected users and providers. Added channels for hospital dashboard updates and emergency and ambulance status. End-to-end delivery across all hospital updates remains unverified."
       ],
       [
-        "ML integration and CI",
-        "Connected a symptom-checker demo to the web app and configured GitHub Actions to run Ruff checks. The symptom checker is a prototype, not a clinical tool."
+        "Emergency assistance and records",
+        "Built emergency and ambulance request workflows with status tracking, plus PDF export and an audit trail for access to emergency records."
+      ],
+      [
+        "Experimental medicine prediction",
+        "Integrated a machine learning prototype that uses reported symptoms to generate preliminary predictions and medicine suggestions for demonstration."
+      ],
+      [
+        "CI/CD and deployment",
+        "Configured GitHub Actions for CI and Docker image builds. The project résumé describes Ruff checks and AWS EC2 deployment using GitHub Secrets. The local checkout uses SQLite and currently has Ruff linting commented out. PostgreSQL and the EC2 deployment workflow could not be verified in this checkout."
       ]
     ],
     "decision": "I kept appointments, availability, and records in separate app modules on a shared Django backend. Saving the appointment and availability together avoids committing just one of those changes when a booking fails."
@@ -140,4 +152,6 @@ export const domain =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
     : undefined);
+
+
 

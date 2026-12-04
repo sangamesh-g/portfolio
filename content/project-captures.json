@@ -1,18 +1,30 @@
 {
   "agentic-ai-lab": [
     {
-      "src": "/media/project-agent-openapi.webp",
-      "label": "GitHub RAG service · Generated OpenAPI schema"
+      "src": "/media/agent-rag.png",
+      "label": "Hybrid retrieval"
+    },
+    {
+      "src": "/media/agent-llm.png",
+      "label": "LLM-assisted retrieval"
+    },
+    {
+      "src": "/media/agent-workflow.png",
+      "label": "Coding agent API"
     }
   ],
   "mediqwik": [
     {
-      "src": "/media/project-mediqwik-registration.webp",
-      "label": "MediQwik · Role selection at registration"
+      "src": "/media/mediqwik-records.png",
+      "label": "Patient records"
     },
     {
-      "src": "/media/project-mediqwik-login.webp",
-      "label": "MediQwik · Sign-in screen"
+      "src": "/media/mediqwik-emergency.png",
+      "label": "Emergency help"
+    },
+    {
+      "src": "/media/mediqwik-hospitals.png",
+      "label": "Hospital discovery"
     }
   ],
   "mws": [
