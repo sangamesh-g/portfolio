@@ -8,11 +8,10 @@ const iconNames: Record<string, string> = {
   Docker: "docker", Git: "git", GitHub: "github", "GitHub Actions": "githubactions",
   "AWS (fundamentals)": "amazonwebservices", "Linux (Ubuntu)": "ubuntu",
   Postman: "postman", Pytest: "pytest",
-};
-
-const symbols: Record<string, string> = {
-  SQL: "DB", "REST APIs": "API", Celery: "Q", AsyncIO: "↻", "Django Channels": "WS", "Django Channels / WebSockets": "WS", JWT: "ID", "JWT (RS256)": "ID",
-  "OpenAI API": "AI", "Hybrid RAG": "RAG", MCP: "MCP", ChromaDB: "DB",
+  SQL: "sql", "REST APIs": "rest", AsyncIO: "asyncio", Celery: "celery",
+  "Django Channels": "channels", "Django Channels / WebSockets": "channels",
+  JWT: "jwt", "JWT (RS256)": "jwt", "OpenAI API": "openai-api",
+  "Hybrid RAG": "rag", MCP: "mcp", ChromaDB: "chroma",
 };
 
 export const skillGroups = [
@@ -29,10 +28,11 @@ export function Stack({ tools }: { tools: readonly string[] }) {
       {tools.map((name) => (
         <li key={name}>
           {iconNames[name] ? <img src={"/tech/" + iconNames[name] + ".svg"} width="19" height="19" alt="" /> :
-            <span className="tech-symbol" aria-hidden="true">{symbols[name] ?? name.slice(0, 2)}</span>}
+            <span className="tech-symbol" aria-hidden="true">{name.slice(0, 2)}</span>}
           <span>{name}</span>
         </li>
       ))}
     </ul>
   );
 }
+
