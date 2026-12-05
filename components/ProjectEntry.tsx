@@ -23,6 +23,7 @@ export function ProjectEntry({ project, heading: Heading = "h3" }: {
         <p className="eyebrow">{project.area}</p>
         <Heading id={project.slug + "-title"}>{project.title}</Heading>
         <p className="project-summary">{project.summary}</p>
+        <a className="ghost" href={project.repository.url}>{project.repository.label} ↗</a>
         <p className="project-subhead">Tech stack</p>
         <Stack tools={tools} />
       </div>

@@ -18,7 +18,13 @@ export default function Projects() {
                 <h3>{project.title}</h3>
                 {project.slug === "mediqwik" && <p>{project.summary}</p>}
               </div>
-              <a className="ghost" href={"/work/" + project.slug + "/"}>Know more ↗</a>
+              <div className="project-actions">
+                <a className="ghost" href={"/work/" + project.slug + "/"}>Know more ↗</a>
+                <a className="ghost" href={project.repository.url}
+                  aria-label={project.title + " — " + project.repository.label}>
+                  {project.repository.label} ↗
+                </a>
+              </div>
             </div>
             <div className="gallery">
               {labels.map((label, slot) => {

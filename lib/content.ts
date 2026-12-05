@@ -19,6 +19,7 @@ export function document(slug: string) {
 export const projects = [
   {
     "slug": "agentic-ai-lab",
+    "repository": { "url": "https://github.com/sangamesh-g/agentic-ai-lab", "label": "GitHub" },
     "title": "GitHub AI Coding Agent | Multi-Agent RAG Platform",
     "area": "AI engineering · Developer tools",
     "summary": "A backend platform for asking questions about GitHub repositories, finding relevant code, and proposing changes through a reviewable workflow. Built with FastAPI, LangGraph, PostgreSQL, Qdrant, Redis, and SQLAlchemy.",
@@ -60,6 +61,7 @@ export const projects = [
   },
   {
     "slug": "mediqwik",
+    "repository": { "url": "https://github.com/sangamesh-g/mediqwik-ml-backend", "label": "ML backend on GitHub" },
     "title": "MediQwik 2.0 | Healthcare Management & Medicine Prediction",
     "area": "Backend engineering · Healthcare workflow",
     "summary": "A full-stack Django healthcare prototype connecting patients, doctors, and hospital teams. It brings together nearby hospital search, appointment scheduling, medical history and records, emergency and ambulance requests, real-time hospital data, and an experimental symptom prediction module.",
@@ -105,6 +107,7 @@ export const projects = [
   },
   {
     "slug": "mws",
+    "repository": { "url": "https://github.com/sangamesh-g/micro-webservice-project", "label": "GitHub" },
     "title": "Micro Webservice system (MWS)",
     "area": "System design · Service boundaries",
     "summary": "I built three Python services to explore how sign-in and access control work when an application is split across services. A Django service issues tokens, while separate Django REST Framework and FastAPI apps verify them before handling protected requests.",
